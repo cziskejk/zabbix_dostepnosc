@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dostępna cyfrowo strona informacyjna poświęcona systemowi monitorowania infrastruktury IT Zabbix.">
+  <title>Zabbix – System monitorowania infrastruktury IT | Strona dostępna cyfrowo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Link pomijający powtarzalną nawigację (WCAG 2.4.1) -->
+  <a class="skip-link" href="#main-content">Przejdź do głównej treści</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">Z</span>
+        <div>
+          <p class="brand-name">Zabbix Monitoring</p>
+          <p class="brand-tagline">Otwarty system monitorowania sieci, serwerów i chmury</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Menu główne">
+        <ul class="nav-list">
+          <li><a href="#o-zabbix">O systemie Zabbix</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#kontakt">Dane kontaktowe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Sekcja wprowadzająca (Hero) -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <h1 id="hero-heading">Zabbix – kompleksowe monitorowanie infrastruktury IT</h1>
+        <p class="hero-lead">
+          Zabbix to w pełni otwarte (Open Source) oprogramowanie klasy enterprise służące do monitorowania
+          dostępności i wydajności sieci, serwerów, maszyn wirtualnych, kontenerów oraz usług chmurowych
+          w czasie rzeczywistym.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#o-zabbix">Poznaj architekturę</a>
+          <a class="btn btn-secondary" href="#galeria">Zobacz galerię wykresów</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 1: Tekst i ilustracje -->
+    <section id="o-zabbix" class="section" aria-labelledby="o-zabbix-heading">
+      <div class="container">
+        <h2 id="o-zabbix-heading">1. Architektura i możliwości systemu Zabbix</h2>
+        <p>
+          System Zabbix został zaprojektowany z myślą o wysokiej skalowalności i niezawodności. Pozwala zbierać
+          metryki z tysięcy urządzeń jednocześnie, wykorzystując zarówno lekkich agentów instalowanych na hostach
+          (<strong>Zabbix Agent 2</strong>), jak i metody bezagentowe, takie jak <strong>SNMP</strong>,
+          <strong>IPMI</strong>, <strong>SSH</strong>, <strong>HTTP/HTTPS</strong> czy integracje z eksporterami
+          <strong>Prometheus</strong>.
+        </p>
+
+        <div class="content-grid">
+          <article class="text-block">
+            <h3>Kluczowe komponenty środowiska</h3>
+            <ul class="feature-list">
+              <li>
+                <strong>Zabbix Server</strong> – centralny silnik odpowiedzialny za przetwarzanie danych,
+                obliczanie wyzwalaczy (triggers) oraz wysyłanie powiadomień o awariach.
+              </li>
+              <li>
+                <strong>Zabbix Proxy</strong> – opcjonalny komponent pośredniczący, który zbiera dane
+                w oddziałach zdalnych i buforuje je w przypadku utraty łączności z serwerem głównym.
+              </li>
+              <li>
+                <strong>Baza danych</strong> – relacyjna baza danych (np. PostgreSQL z TimescaleDB lub MySQL)
+                przechowująca konfigurację, historię pomiarów oraz trendy długoterminowe.
+              </li>
+              <li>
+                <strong>Interfejs WWW (Web UI)</strong> – responsywny panel administracyjny zapewniający
+                dostęp do pulpitów nawigacyjnych, map sieci, raportów SLA i konfiguracji.
+              </li>
+            </ul>
+          </article>
+
+          <figure class="media-card">
+            <img
+              src="images/zabbix_architektura.png"
+              alt="Schemat architektury Zabbix: hosty monitorowane (serwery Linux i Windows z Zabbix Agent 2, urządzenia sieciowe przez SNMP/ICMP/IPMI oraz chmura i aplikacje przez HTTP/JMX/Prometheus) przekazują dane przez Zabbix Proxy do Zabbix Server, który współpracuje z bazą danych PostgreSQL/MySQL oraz udostępnia Web UI i wysyła alerty e-mail i SMS."
+              width="900"
+              height="500"
+            >
+            <figcaption>
+              Rys. 1. Architektura przepływu danych w rozproszonym środowisku monitorowania Zabbix.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="content-grid content-grid-reverse">
+          <figure class="media-card">
+            <img
+              src="images/zabbix_dashboard_cpu.png"
+              alt="Dwa wykresy liniowe z panelu Zabbix z ostatnich 24 godzin: górny przedstawia obciążenie CPU rosnące od 18% o 03:00 do szczytu 84% o 16:00 (przekraczając próg ostrzegawczy 80%), a dolny pokazuje wykorzystanie pamięci RAM w przedziale od 43% do 74%."
+              width="800"
+              height="500"
+            >
+            <figcaption>
+              Rys. 2. Przykład monitorowania obciążenia procesora (CPU) oraz pamięci RAM z progiem ostrzegawczym.
+            </figcaption>
+          </figure>
+
+          <article class="text-block">
+            <h3>Inteligentne wykrywanie problemów i alertowanie</h3>
+            <p>
+              Zabbix nie ogranicza się do prostego porównywania wartości z pojedynczym progiem. System obsługuje
+              wykrywanie anomalii, analizę trendów, histerezę oraz zależności między wyzwalaczami, co znacząco
+              ogranicza liczbę fałszywych alarmów.
+            </p>
+            <p>
+              W przypadku wykrycia incydentu administratorzy mogą otrzymać natychmiastowe powiadomienie przez
+              pocztę elektroniczną, SMS, Microsoft Teams, Slack, Telegram lub systemy zgłoszeniowe (np. Jira),
+              a także uruchomić automatyczne skrypty naprawcze na docelowym serwerze.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 2: Galeria -->
+    <section id="galeria" class="section section-alt" aria-labelledby="galeria-heading">
+      <div class="container">
+        <h2 id="galeria-heading">2. Galeria wizualizacji i raportów Zabbix</h2>
+        <p class="section-intro">
+          Poniższa galeria prezentuje przykładowe wykresy i zestawienia generowane w systemie Zabbix.
+          Wszystkie ilustracje zostały zaprojektowane z zachowaniem wysokiego kontrastu oraz opatrzone
+          szczegółowymi opisami alternatywnymi dla czytników ekranu.
+        </p>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img
+              src="images/zabbix_siec_snmp.png"
+              alt="Wykres słupkowy przepustowości sieciowej SNMP od poniedziałku do niedzieli. Ruch przychodzący osiąga maksimum 495 Mbps w piątek, a ruch wychodzący 290 Mbps w piątek; najniższy ruch występuje w niedzielę (210 Mbps przychodzący i 125 Mbps wychodzący)."
+              width="800"
+              height="480"
+            >
+            <figcaption>
+              <strong>Monitorowanie sieci (SNMP)</strong> – tygodniowe zestawienie ruchu przychodzącego i wychodzącego na łączu głównym.
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <img
+              src="images/zabbix_alerty_priorytety.png"
+              alt="Poziomy wykres słupkowy liczby zdarzeń w miesiącu według priorytetu: Informacja 42 zdarzenia, Ostrzeżenie 28 zdarzeń, Średni 15 zdarzeń, Wysoki 7 zdarzeń, Krytyczny 2 zdarzenia."
+              width="800"
+              height="480"
+            >
+            <figcaption>
+              <strong>Klasyfikacja zdarzeń</strong> – miesięczny rozkład wyzwalaczy z podziałem na pięć poziomów priorytetu.
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <img
+              src="images/zabbix_sla_raport.png"
+              alt="Wykres słupkowy raportu dostępności usług SLA z celem 99,90%. Portal WWW osiągnął 99,98%, baza PostgreSQL 99,95%, serwer poczty SMTP 99,89% (poniżej celu), brama VPN 99,99%, a system ERP 99,92%."
+              width="800"
+              height="480"
+            >
+            <figcaption>
+              <strong>Raportowanie SLA</strong> – kontrola dotrzymania umów poziomu usług (cel 99,90%) dla krytycznych systemów.
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <img
+              src="images/zabbix_architektura.png"
+              alt="Schemat blokowy architektury Zabbix ukazujący połączenia między agentami, serwerem proxy, serwerem głównym, bazą danych i modułem powiadomień."
+              width="900"
+              height="500"
+            >
+            <figcaption>
+              <strong>Topologia rozproszona</strong> – integracja wielu źródeł danych za pośrednictwem Zabbix Proxy.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 3: Dane kontaktowe -->
+    <section id="kontakt" class="section" aria-labelledby="kontakt-heading">
+      <div class="container">
+        <h2 id="kontakt-heading">3. Dane kontaktowe i wsparcie techniczne</h2>
+        <p class="section-intro">
+          Masz pytania dotyczące wdrożenia, konfiguracji szablonów lub monitorowania infrastruktury w systemie Zabbix?
+          Skontaktuj się z naszym zespołem inżynierów monitoringu.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Zespół Wdrożeń Zabbix</h3>
+            <address class="contact-address">
+              <p><strong>Centrum Monitorowania Infrastruktury IT</strong></p>
+              <p>ul. Politechniczna 12, piętro III</p>
+              <p>90-924 Łódź, Polska</p>
+              <p>
+                Telefon: <a href="tel:+48426310000">+48 42 631 00 00</a>
+              </p>
+              <p>
+                E-mail: <a href="mailto:kontakt@zabbix-monitoring.example.pl">kontakt@zabbix-monitoring.example.pl</a>
+              </p>
+            </address>
+
+            <div class="hours-box">
+              <h4>Godziny pracy wsparcia</h4>
+              <ul>
+                <li>Poniedziałek – Piątek: 08:00 – 18:00</li>
+                <li>Dyżur krytyczny (SLA 24/7): całodobowo dla klientów z umową serwisową</li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="contact-form" action="#kontakt" method="post" aria-labelledby="form-heading">
+            <h3 id="form-heading">Formularz kontaktowy</h3>
+            <p class="form-note">Pola oznaczone gwiazdką (<span aria-hidden="true">*</span><span class="sr-only">gwiazdką</span>) są wymagane.</p>
+
+            <div class="form-group">
+              <label for="imie">Imię i nazwisko <span aria-hidden="true">*</span></label>
+              <input type="text" id="imie" name="imie" autocomplete="name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Adres e-mail <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint">
+              <span id="email-hint" class="field-hint">Np. jan.kowalski@firma.pl</span>
+            </div>
+
+            <div class="form-group">
+              <label for="temat">Temat zapytania</label>
+              <select id="temat" name="temat">
+                <option value="wdrozenie">Wdrożenie serwera Zabbix</option>
+                <option value="szablony">Tworzenie szablonów i wyzwalaczy</option>
+                <option value="szkolenie">Szkolenie dla administratorów</option>
+                <option value="inne">Inne zagadnienie</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="wiadomosc">Treść wiadomości <span aria-hidden="true">*</span></label>
+              <textarea id="wiadomosc" name="wiadomosc" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Wyślij wiadomość</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Zabbix Monitoring – Strona demonstracyjna zgodna ze standardem WCAG 2.1 (poziom AA).</p>
+      <p><a href="#main-content">Powrót na górę treści</a></p>
+    </div>
+  </footer>
+</body>
+</html>
